@@ -1,1 +1,17 @@
-
+{
+  "hsr": {
+    "bus_name": "132 / 172 路公車",
+    "cost": 18,
+    "time": 35
+  },
+  "train": {
+    "bus_name": "132 / 133 路公車",
+    "cost": 18,
+    "time": 40
+  },
+  "coach": {
+    "bus_name": "市區公車至中壢轉運站",
+    "cost": 18,
+    "time": 20
+  }
+}
