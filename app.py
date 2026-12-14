@@ -58,3 +58,50 @@ def show_comparison_table(sorted_routes):
         rank = rank + 1
 
     st.table(table_data)
+
+
+def main():
+    """
+    控制整個 NCU HomeGo 系統的執行流程。
+    輸入：無
+    輸出：無
+    """
+    st.set_page_config(page_title="NCU HomeGo", page_icon="🚄")
+    st.title("🚄 NCU HomeGo - 中央大學智慧返鄉／返校助手")
+    st.write("請用一句話輸入你的交通需求，系統將自動為你規劃最佳門到門路線！")
+
+    user_text = st.text_input(
+        "請輸入需求（例如：我星期日晚上要從高雄回中央，希望最快到宿舍，我有機車。）",
+        value="我星期日晚上要從高雄回中央，希望最快到宿舍，我有機車。"
+    )
+
+    if st.button("開始規劃路線"):
+        if user_text.strip() == "":
+            st.warning("請先輸入您的交通需求！")
+            return
+
+        # 1. AI 解析自然語言需求（呼叫組員 B）
+        trip_info = extract_trip_info(user_text)
+
+        # 2. 讀取資料庫並篩選城市路線（呼叫組員 A）
+        routes, schedules = load_routes()
+        city_routes = get_city_routes(routes, trip_info["city"])
+
+        # 3. 計算完整路徑時間與花費（呼叫組員 B）
+        calculated = calculate_route(city_routes, trip_info, schedules)
+
+        # 4. 依偏好排序並取得最佳方案（呼叫組員 B）
+        sorted_routes = rank_routes(calculated, trip_info["preference"])
+        best_route = find_best_route(sorted_routes)
+
+        # 5. 產生推薦原因並顯示結果（呼叫組員 B 與 C）
+        if best_route is not None:
+            reason = get_reason(best_route, trip_info)
+            show_result(best_route, reason, trip_info)
+            show_comparison_table(sorted_routes)
+        else:
+            st.error("找不到對應城市的路線資料，請確認輸入的城市名稱。")
+
+
+if __name__ == "__main__":
+    main()
