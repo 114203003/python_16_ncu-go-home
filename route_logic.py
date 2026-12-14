@@ -1,4 +1,7 @@
 import json
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
 
 def load_routes():
     """
@@ -6,15 +9,15 @@ def load_routes():
     輸入：無
     輸出：routes (list), schedules (dict)
     """
-    with open("menu.json", "r", encoding="utf-8") as f:
+    with open(BASE_DIR / "menu.json", "r", encoding="utf-8") as f:
         routes = json.load(f)
-    with open("bus_schedule.json", "r", encoding="utf-8") as f:
+    with open(BASE_DIR / "bus_schedule.json", "r", encoding="utf-8") as f:
         bus_data = json.load(f)
-    with open("hsr_schedule.json", "r", encoding="utf-8") as f:
+    with open(BASE_DIR / "hsr_schedule.json", "r", encoding="utf-8") as f:
         hsr_data = json.load(f)
-    with open("train_schedule.json", "r", encoding="utf-8") as f:
+    with open(BASE_DIR / "train_schedule.json", "r", encoding="utf-8") as f:
         train_data = json.load(f)
-    with open("coach_schedule.json", "r", encoding="utf-8") as f:
+    with open(BASE_DIR / "coach_schedule.json", "r", encoding="utf-8") as f:
         coach_data = json.load(f)
 
     schedules = {
