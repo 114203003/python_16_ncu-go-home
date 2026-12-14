@@ -1,1 +1,110 @@
 
+  {
+    "city": "台北",
+    "route_name": "高鐵快速方案",
+    "transport": "高鐵",
+    "cost": 160,
+    "time": 20,
+    "transfer": 1,
+    "hub_type": "hsr"
+  },
+  {
+    "city": "台北",
+    "route_name": "台鐵經濟方案",
+    "transport": "台鐵",
+    "cost": 65,
+    "time": 45,
+    "transfer": 1,
+    "hub_type": "train"
+  },
+  {
+    "city": "台北",
+    "route_name": "國光客運直達",
+    "transport": "客運",
+    "cost": 75,
+    "time": 55,
+    "transfer": 0,
+    "hub_type": "coach"
+  },
+  {
+    "city": "台中",
+    "route_name": "高鐵快速方案",
+    "transport": "高鐵",
+    "cost": 540,
+    "time": 40,
+    "transfer": 1,
+    "hub_type": "hsr"
+  },
+  {
+    "city": "台中",
+    "route_name": "台鐵經濟方案",
+    "transport": "台鐵",
+    "cost": 280,
+    "time": 110,
+    "transfer": 1,
+    "hub_type": "train"
+  },
+  {
+    "city": "台中",
+    "route_name": "統聯客運省錢方案",
+    "transport": "客運",
+    "cost": 230,
+    "time": 130,
+    "transfer": 0,
+    "hub_type": "coach"
+  },
+  {
+    "city": "台南",
+    "route_name": "高鐵快速方案",
+    "transport": "高鐵",
+    "cost": 1190,
+    "time": 85,
+    "transfer": 2,
+    "hub_type": "hsr"
+  },
+  {
+    "city": "台南",
+    "route_name": "台鐵經濟方案",
+    "transport": "台鐵",
+    "cost": 620,
+    "time": 210,
+    "transfer": 1,
+    "hub_type": "train"
+  },
+  {
+    "city": "台南",
+    "route_name": "統聯/和欣客運省錢方案",
+    "transport": "客運",
+    "cost": 450,
+    "time": 270,
+    "transfer": 0,
+    "hub_type": "coach"
+  },
+  {
+    "city": "高雄",
+    "route_name": "高鐵快速方案",
+    "transport": "高鐵",
+    "cost": 1330,
+    "time": 100,
+    "transfer": 2,
+    "hub_type": "hsr"
+  },
+  {
+    "city": "高雄",
+    "route_name": "台鐵經濟方案",
+    "transport": "台鐵",
+    "cost": 710,
+    "time": 250,
+    "transfer": 1,
+    "hub_type": "train"
+  },
+  {
+    "city": "高雄",
+    "route_name": "統聯/國光客運省錢方案",
+    "transport": "客運",
+    "cost": 530,
+    "time": 310,
+    "transfer": 0,
+    "hub_type": "coach"
+  }
+]
