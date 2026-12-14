@@ -1,3 +1,42 @@
+import json
+
+def load_routes():
+    """
+    讀取交通方案與各類固定時刻表資料。
+    輸入：無
+    輸出：routes (list), schedules (dict)
+    """
+    with open("menu.json", "r", encoding="utf-8") as f:
+        routes = json.load(f)
+    with open("bus_schedule.json", "r", encoding="utf-8") as f:
+        bus_data = json.load(f)
+    with open("hsr_schedule.json", "r", encoding="utf-8") as f:
+        hsr_data = json.load(f)
+    with open("train_schedule.json", "r", encoding="utf-8") as f:
+        train_data = json.load(f)
+    with open("coach_schedule.json", "r", encoding="utf-8") as f:
+        coach_data = json.load(f)
+
+    schedules = {
+        "bus": bus_data,
+        "hsr": hsr_data,
+        "train": train_data,
+        "coach": coach_data
+    }
+    return routes, schedules
+
+
+def get_city_routes(routes, city):
+    """
+    從所有路線中篩選出指定城市的交通方案。
+    輸入：routes (list), city (字串)
+    輸出：city_routes (list)
+    """
+    city_routes = []
+    for route in routes:
+        if route["city"] == city:
+            city_routes.append(route)
+    return city_routes
 def extract_trip_info(user_text):
     """
     從使用者的自然語言輸入中，擷取行程方向、城市、偏好與是否有機車。
